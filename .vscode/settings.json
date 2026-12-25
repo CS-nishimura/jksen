@@ -1,0 +1,180 @@
+// 情報基礎演習[理学部] 用 Visual Studio Code設定ファイル
+// Last updated: 2026-Jun
+{
+    //  以下の設定はユーザ設定ファイル ~/.config/Code/User/settings.json で有効
+    // "window.zoomLevel": 1,
+
+    // "update.mode": "manual",
+    // "extensions.autoUpdate": false,
+    // "telemetry.telemetryLevel": "off",
+    // "window.confirmBeforeClose": "keyboardOnly",
+
+    // disable zooming with mouse wheel
+    "editor.mouseWheelZoom": false,
+
+    "editor.wordSegmenterLocales": ["ja"],
+    // "editor.renderWhitespace": "trailing",
+
+    "editor.matchBrackets": "always",
+    "editor.bracketPairColorization.enabled": true,
+    "editor.guides.bracketPairs": true, 
+
+    "editor.renderLineHighlight": "all",    
+    
+    "editor.minimap.showSlider": "always",    
+    "editor.minimap.scale": 1.0,    
+
+    "extensions.ignoreRecommendations": true, 
+
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/CVS": true,
+        "**/.DS_Store": true,
+        "**/*.fdb_latexmk": true,
+        "**/*.synctex.gz*": true,
+        "**/*.fls": true,
+        "**/*.blg": true,
+        "**/*.dvi": true,
+    },
+
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "uplatexmk",
+            "tools": [
+                "uplatexmk"
+            ]
+        },
+        {
+            "name": "platexmk",
+            "tools": [
+                "platexmk"
+            ]
+        },
+        {
+            "name": "latexmk",
+            "tools": [
+                "latexmk"
+            ]
+        },
+        {
+            "name": "pdflatex ➞ bibtex ➞ pdflatex × 2",
+            "tools": [
+            "pdflatex",
+            "bibtex",
+            "pdflatex",
+            "pdflatex"
+            ]
+        }
+    ],    
+    "latex-workshop.latex.tools": [
+        {
+          "name": "latexmk",
+          "command": "latexmk",
+          "args": [
+            "-synctex=1",
+            "-interaction=nonstopmode",
+            "-file-line-error",
+            "-pdf",
+            "%DOC%"
+          ],
+          "env": {}
+        },
+        {
+            "name": "uplatexmk",
+            "command": "latexmk",
+            "args": [
+              "-synctex=1",
+              "-interaction=nonstopmode",
+              "-file-line-error",
+              "-pdfdvi",
+              "-latex=uplatex",
+              "-e",
+              "$dvipdf=q/dvipdfmx %O -o %D %S/;$bibtex=q/upbibtex/;",
+              "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "platexmk",
+            "command": "latexmk",
+            "args": [
+              "-synctex=1",
+              "-interaction=nonstopmode",
+              "-file-line-error",
+              "-pdfdvi",
+              "-latex=platex",
+              "-e",
+              "$dvipdf=q/dvipdfmx %O -o %D %S/;$bibtex=q/pbibtex/;",
+              "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "pdflatex",
+            "command": "pdflatex",
+            "args": [
+            "-synctex=1",
+            "-interaction=nonstopmode",
+            "-file-line-error",
+            "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "bibtex",
+            "command": "bibtex",
+            "args": [
+            "%DOCFILE%"
+            ],
+            "env": {}
+        }
+    ],
+    "latex-workshop.view.pdf.viewer": "external",
+    "latex-workshop.message.information.show": true,
+    "latex-workshop.latex.autoBuild.run": "never",
+    "latex-workshop.linting.chktex.exec.args": [
+        "-q", "-nall", 
+        "-e9e10m15e16w17w18w25w35e45"
+    ],
+    "latex-workshop.linting.chktex.enabled": true,
+    "latex-workshop.linting.lacheck.enabled": false,
+
+    "c-cpp-flylint.cppcheck.enable": true,    
+    "c-cpp-flylint.clang.enable": false,
+    "c-cpp-flylint.flexelint.enable": false,
+    "c-cpp-flylint.lizard.enable": false,
+    "c-cpp-flylint.flawfinder.enable": false,
+
+    // highlight bad chars
+    "editor.unicodeHighlight.invisibleCharacters": true,
+
+    "highlight-bad-chars.badCharDecorationStyle": {
+        // "cursor": "none",
+        "backgroundColor": "rgba(0,0,0,0.0)",
+        // "backgroundColor": "rgba(127,0,0,0.1)",
+        "borderStyle": "solid",
+        "borderWidth": "1px",
+        "borderColor": "rgba(255,188,130,1.0)"
+        // "borderColor": "rgba(255,0,0,0.6)"
+    },
+    "highlight-bad-chars.additionalUnicodeChars": 
+    [
+        "¥￥＼／゠", 
+        "：；，．！？",
+        "”“’‘｀",
+        "〜＠＃＄％＆−＝＋＊＾＿＜＞｜",  
+        "（）｛｝［］",  
+        "０１２３４５６７８９"
+    ],
+
+    "errorLens.enabledDiagnosticLevels": [
+        "error"
+    ],
+    "errorLens.excludeByMessage": [
+        "Unknown word",
+        "ont shape"
+    ],
+    "errorLens.gutterIconsEnabled": true,
+}

@@ -1,0 +1,11 @@
+{
+    "recommendations": [
+        "james-yu.latex-workshop",
+        "ms-vscode.cpptools",
+        "jbenden.c-cpp-flylint",
+        "usernamehw.errorlens",
+        "wengerk.highlight-bad-chars",
+        "sandcastle.vscode-open",
+        "krish-r.vscode-toggle-terminal"
+    ]
+}
